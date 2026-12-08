@@ -2,7 +2,12 @@
 
 **Your money, pocketed.**
 
-![tests](https://github.com/YOUR-GITHUB-USERNAME/pockit/actions/workflows/tests.yml/badge.svg)
+[![tests](https://github.com/vanyarastogiii/PockIT/actions/workflows/tests.yml/badge.svg)](https://github.com/vanyarastogiii/PockIT/actions/workflows/tests.yml)
+
+> **⚠️ Educational project — no real money.** PockIt is a portfolio project built to learn how
+> payment systems stay correct. All balances, top-ups, shop payments and refunds are **simulated**.
+> It is not connected to any bank, card network, UPI or payment gateway, it does not process real
+> money, and it must not be used for real payments.
 
 PockIt is a mini PayPal: a wallet for sending and requesting money between people, a
 **"Pay with PockIt" checkout** that online shops can add to their websites (with refunds and
@@ -13,11 +18,11 @@ even with double clicks, retries, two browser tabs, simultaneous requests, faili
 servers and payments stuck in review. That's proven by 107 tests, including race tests that fire
 real concurrent requests at PostgreSQL.
 
-**Live demo:** `https://YOUR-APP.onrender.com` (click **Try the demo account**, then visit the **Demo shop**)
-**API docs:** `https://YOUR-APP.onrender.com/api/docs`
+**Live demo:** not deployed yet. You can [run it locally](#run-it-locally) in a few minutes;
+the API docs are then at `http://127.0.0.1:8000/api/docs`.
 
 **Stack:** Django + Django REST Framework · PostgreSQL · JWT and API-key auth · HTML/CSS/vanilla JS ·
-Swagger (drf-spectacular) · GitHub Actions · Docker · Render
+Swagger (drf-spectacular) · GitHub Actions · Docker
 
 ---
 
@@ -104,7 +109,10 @@ was redirected back. Anyone can fake a redirect; nobody can fake PockIt's signat
 
 ## Tests
 
-**107 tests**, run on every push by GitHub Actions against PostgreSQL 16:
+**107 tests**, all passing on PostgreSQL 16. The GitHub Actions workflow in
+[`.github/workflows/tests.yml`](.github/workflows/tests.yml) is set up to run them on every push and
+pull request; the badge at the top shows the result of the latest run.
+
 
 - **Wallet:** validation, auth, double clicks, history privacy, rate limits, recipient check
 - **Requests:** pay, decline, cancel, wrong user, paying twice, insufficient balance
@@ -130,11 +138,24 @@ that passes either way proves nothing.
 
 You need Python 3.12+. Docker is optional.
 
+1. Create a virtual environment:
+
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate          # Windows
-# source .venv/bin/activate     # macOS / Linux
+```
+
+2. Activate it. Use the command for your system:
+
+| System | Command |
+| --- | --- |
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| Windows (Command Prompt) | `.venv\Scripts\activate.bat` |
+| macOS / Linux | `source .venv/bin/activate` |
+
+3. Install, set up the database and start the server:
+
+```bash
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_demo      # demo customer, demo shop, sample history
@@ -167,7 +188,7 @@ To run them, start PostgreSQL and add a `.env` file:
 
 ```bash
 docker compose up -d db
-copy .env.example .env          # macOS / Linux: cp .env.example .env
+cp .env.example .env            # Windows: copy .env.example .env
 python manage.py migrate
 python manage.py test
 ```
@@ -181,7 +202,7 @@ This also starts a **worker** that retries failed webhooks.
 2. On [render.com](https://render.com): **New → Blueprint**, then choose the repo and click **Apply**.
 3. Render reads `render.yaml`, creates a PostgreSQL database and the web service,
    runs migrations, and creates the demo accounts and shop. Your app is live at `https://pockit-xxxx.onrender.com`.
-4. Put that link at the top of this README and on your resume.
+4. Put that link in the **Live demo** line at the top of this README.
 
 Free Render services sleep when idle, so the first visit after a while takes about 30 seconds.
 The free plan has no background worker, so failed webhooks are retried when you press
